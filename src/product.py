@@ -102,6 +102,14 @@ class Smartphone(Product):
         self.memory = memory
         self.color = color
 
+    def __repr__(self) -> str:
+        """Возвращает представление смартфона со всеми параметрами."""
+        return (
+            f"Smartphone({self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r}, {self.efficiency!r}, "
+            f"{self.model!r}, {self.memory!r}, {self.color!r})"
+        )
+
 
 class LawnGrass(Product):
     """Газонная трава с дополнительными характеристиками."""
@@ -120,3 +128,11 @@ class LawnGrass(Product):
         self.country = country
         self.germination_period = germination_period
         self.color = color
+
+    def __repr__(self) -> str:
+        """Возвращает представление газонной травы со всеми параметрами."""
+        return (
+            f"LawnGrass({self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r}, {self.country!r}, "
+            f"{self.germination_period!r}, {self.color!r})"
+        )
