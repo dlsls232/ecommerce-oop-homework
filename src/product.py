@@ -1,8 +1,12 @@
-"""Модуль с классами товаров."""
+"""Модуль с абстрактным базовым классом и классами товаров."""
+
+from abc import ABC, abstractmethod
+
+from src.base import BaseEntity
 
 
-class Product:
-    """Товар интернет-магазина."""
+class BaseProduct(BaseEntity, ABC):
+    """Абстрактный базовый класс для всех товаров."""
 
     def __init__(
         self,
@@ -11,27 +15,14 @@ class Product:
         price: float,
         quantity: int,
     ) -> None:
-        self.name = name
-        self.description = description
+        super().__init__(name, description)
         self.__price = price
         self.quantity = quantity
 
+    @abstractmethod
     def __str__(self) -> str:
         """Возвращает строковое представление товара."""
-        return (
-            f"{self.name}, {self.price} руб. "
-            f"Остаток: {self.quantity} шт."
-        )
-
-    def __add__(self, other: "Product") -> float:
-        """Возвращает общую стоимость товаров одного класса."""
-        if type(self) is not type(other):
-            raise TypeError("Можно складывать только товары одного класса")
-
-        return (
-            self.price * self.quantity
-            + other.price * other.quantity
-        )
+        raise NotImplementedError
 
     @property
     def price(self) -> float:
@@ -45,6 +36,40 @@ class Product:
             self.__price = new_price
         else:
             print("Цена не должна быть нулевая или отрицательная")
+
+
+class PrintInfoMixin:
+    """Выводит представление объекта после его инициализации."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        print(repr(self))
+
+
+class Product(PrintInfoMixin, BaseProduct):
+    """Товар интернет-магазина."""
+
+    def __str__(self) -> str:
+        """Возвращает строковое представление товара."""
+        return (
+            f"{self.name}, {self.price} руб. "
+            f"Остаток: {self.quantity} шт."
+        )
+
+    def __repr__(self) -> str:
+        """Возвращает представление объекта с параметрами конструктора."""
+        return (
+            f"{self.__class__.__name__}("
+            f"{self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r})"
+        )
+
+    def __add__(self, other: "Product") -> float:
+        """Возвращает общую стоимость товаров одного класса."""
+        if type(self) is not type(other):
+            raise TypeError("Можно складывать только товары одного класса")
+
+        return self.price * self.quantity + other.price * other.quantity
 
     @classmethod
     def new_product(cls, product_data: dict) -> "Product":
@@ -71,11 +96,19 @@ class Smartphone(Product):
         memory: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.efficiency = efficiency
         self.model = model
         self.memory = memory
         self.color = color
+        super().__init__(name, description, price, quantity)
+
+    def __repr__(self) -> str:
+        """Возвращает представление смартфона со всеми параметрами."""
+        return (
+            f"Smartphone({self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r}, {self.efficiency!r}, "
+            f"{self.model!r}, {self.memory!r}, {self.color!r})"
+        )
 
 
 class LawnGrass(Product):
@@ -91,7 +124,15 @@ class LawnGrass(Product):
         germination_period: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.country = country
         self.germination_period = germination_period
         self.color = color
+        super().__init__(name, description, price, quantity)
+
+    def __repr__(self) -> str:
+        """Возвращает представление газонной травы со всеми параметрами."""
+        return (
+            f"LawnGrass({self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r}, {self.country!r}, "
+            f"{self.germination_period!r}, {self.color!r})"
+        )

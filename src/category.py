@@ -1,9 +1,10 @@
 """Модуль с классом Category."""
 
+from src.base import BaseEntity
 from src.product import Product
 
 
-class Category:
+class Category(BaseEntity):
     """Категория товаров интернет-магазина."""
 
     category_count = 0
@@ -19,8 +20,7 @@ class Category:
             if not isinstance(product, Product):
                 raise TypeError("В категорию можно добавлять только товары")
 
-        self.name = name
-        self.description = description
+        super().__init__(name, description)
         self.__products = products
 
         Category.category_count += 1
