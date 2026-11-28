@@ -1,4 +1,4 @@
-"""Модуль с классом Product."""
+"""Модуль с классами товаров."""
 
 
 class Product:
@@ -24,7 +24,10 @@ class Product:
         )
 
     def __add__(self, other: "Product") -> float:
-        """Возвращает общую стоимость товаров на складе."""
+        """Возвращает общую стоимость товаров одного класса."""
+        if type(self) is not type(other):
+            raise TypeError("Можно складывать только товары одного класса")
+
         return (
             self.price * self.quantity
             + other.price * other.quantity
@@ -52,3 +55,43 @@ class Product:
             product_data["price"],
             product_data["quantity"],
         )
+
+
+class Smartphone(Product):
+    """Смартфон с дополнительными характеристиками."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    """Газонная трава с дополнительными характеристиками."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ) -> None:
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color

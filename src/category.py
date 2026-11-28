@@ -15,6 +15,10 @@ class Category:
         description: str,
         products: list[Product],
     ) -> None:
+        for product in products:
+            if not isinstance(product, Product):
+                raise TypeError("В категорию можно добавлять только товары")
+
         self.name = name
         self.description = description
         self.__products = products
@@ -33,7 +37,10 @@ class Category:
         )
 
     def add_product(self, product: Product) -> None:
-        """Добавляет товар в категорию."""
+        """Добавляет товар или его наследника в категорию."""
+        if not isinstance(product, Product):
+            raise TypeError("В категорию можно добавлять только товары")
+
         self.__products.append(product)
         Category.product_count += 1
 
