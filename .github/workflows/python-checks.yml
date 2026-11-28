@@ -2,9 +2,9 @@ name: Python checks
 
 on:
   pull_request:
-    branches: [feature/inheritance]
+    branches: [feature/inheritance, homework/abstract-base-mixin]
   push:
-    branches: [homework/abstract-base-mixin]
+    branches: [homework/abstract-base-mixin, homework/exceptions-average-price]
 
 jobs:
   tests:

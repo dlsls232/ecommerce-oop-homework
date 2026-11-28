@@ -15,6 +15,10 @@ class BaseProduct(BaseEntity, ABC):
         price: float,
         quantity: int,
     ) -> None:
+        if quantity == 0:
+            raise ValueError(
+                "Товар с нулевым количеством не может быть добавлен"
+            )
         super().__init__(name, description)
         self.__price = price
         self.quantity = quantity

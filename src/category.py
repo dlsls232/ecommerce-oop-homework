@@ -1,6 +1,7 @@
 """Модуль с классом Category."""
 
 from src.base import BaseEntity
+from src.exceptions import ProductQuantityError
 from src.product import Product
 
 
@@ -19,6 +20,10 @@ class Category(BaseEntity):
         for product in products:
             if not isinstance(product, Product):
                 raise TypeError("В категорию можно добавлять только товары")
+            if product.quantity == 0:
+                raise ProductQuantityError(
+                    "Товар с нулевым количеством не может быть добавлен"
+                )
 
         super().__init__(name, description)
         self.__products = products
@@ -38,11 +43,38 @@ class Category(BaseEntity):
 
     def add_product(self, product: Product) -> None:
         """Добавляет товар или его наследника в категорию."""
-        if not isinstance(product, Product):
-            raise TypeError("В категорию можно добавлять только товары")
+        try:
+            if not isinstance(product, Product):
+                raise TypeError(
+                    "В категорию можно добавлять только товары"
+                )
+            if product.quantity == 0:
+                raise ProductQuantityError(
+                    "Товар с нулевым количеством не может быть добавлен"
+                )
 
-        self.__products.append(product)
-        Category.product_count += 1
+            self.__products.append(product)
+            Category.product_count += 1
+        except ProductQuantityError as error:
+            print(error)
+            raise
+        else:
+            print(f"Товар {product.name} добавлен в категорию {self.name}")
+        finally:
+            print("Обработка добавления товара завершена")
+
+    def middle_price(self) -> float:
+        """Возвращает среднюю цену товаров категории."""
+        try:
+            return sum(
+                product.price for product in self.__products
+            ) / len(self.__products)
+        except ZeroDivisionError:
+            return 0
+
+    def average_price(self) -> float:
+        """Возвращает средний ценник товаров категории."""
+        return self.middle_price()
 
     @property
     def products(self) -> str:
