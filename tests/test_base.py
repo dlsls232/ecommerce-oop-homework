@@ -43,3 +43,16 @@ def test_smartphone_mixin_prints_class_name(capsys):
 
     output = capsys.readouterr().out
     assert output.startswith("Smartphone(")
+
+
+def test_smartphone_repr_contains_all_creation_parameters(capsys):
+    phone = Smartphone(
+        "Телефон", "Описание", 100, 2, 90, "Модель", 128, "Чёрный"
+    )
+
+    expected = (
+        "Smartphone('Телефон', 'Описание', 100, 2, 90, "
+        "'Модель', 128, 'Чёрный')"
+    )
+    assert repr(phone) == expected
+    assert capsys.readouterr().out.strip() == expected
