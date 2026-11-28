@@ -1,6 +1,6 @@
 """Модуль с абстрактным базовым классом и классами товаров."""
 
-from abc import ABC
+from abc import ABC, abstractmethod
 
 from src.base import BaseEntity
 
@@ -18,6 +18,11 @@ class BaseProduct(BaseEntity, ABC):
         super().__init__(name, description)
         self.__price = price
         self.quantity = quantity
+
+    @abstractmethod
+    def __str__(self) -> str:
+        """Возвращает строковое представление товара."""
+        raise NotImplementedError
 
     @property
     def price(self) -> float:
