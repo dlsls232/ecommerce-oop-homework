@@ -96,11 +96,11 @@ class Smartphone(Product):
         memory: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.efficiency = efficiency
         self.model = model
         self.memory = memory
         self.color = color
+        super().__init__(name, description, price, quantity)
 
     def __repr__(self) -> str:
         """Возвращает представление смартфона со всеми параметрами."""
@@ -124,10 +124,10 @@ class LawnGrass(Product):
         germination_period: int,
         color: str,
     ) -> None:
-        super().__init__(name, description, price, quantity)
         self.country = country
         self.germination_period = germination_period
         self.color = color
+        super().__init__(name, description, price, quantity)
 
     def __repr__(self) -> str:
         """Возвращает представление газонной травы со всеми параметрами."""
